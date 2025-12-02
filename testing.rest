@@ -1,0 +1,63 @@
+# ==========================================================
+# API Test File for DISC Insight App
+# Dibuat untuk ekstensi REST Client di VS Code
+# ==========================================================
+
+# Variabel untuk base URL. Ganti port 8080 jika servermu berjalan di port lain.
+@baseUrl =  https://reverent-sensate-carmella.ngrok-free.dev/api/auth
+
+###
+# @name registerUser
+# 1. TEST REGISTRASI USER BARU
+# Harusnya mengembalikan status 201 Created dan pesan "Registrasi Berhasil".
+POST {{baseUrl}}/register
+Content-Type: application/x-www-form-urlencoded
+
+name=Budi Santoso&email=budi.s@example.com&password=password123
+
+###
+# @name registerUserDuplicate
+# 1.1. TEST REGISTRASI DENGAN EMAIL YANG SUDAH ADA
+# Jalankan setelah tes pertama berhasil.
+# Harusnya mengembalikan error karena email sudah terdaftar (is_unique).
+POST {{baseUrl}}/register
+Content-Type: application/x-www-form-urlencoded
+
+name=Budi Santoso&email=budi.s@example.com&password=password456
+
+###
+# @name loginSuccess
+# 2. TEST LOGIN DENGAN KREDENSIAL YANG BENAR
+# Gunakan email dan password dari user yang berhasil diregistrasi di atas.
+# Harusnya mengembalikan status 200 OK, pesan "Login Berhasil", dan data user.
+POST {{baseUrl}}/login
+Content-Type: application/x-www-form-urlencoded
+
+email=budi.s@example.com&password=password123
+
+###
+# @name loginFailPassword
+# 3. TEST LOGIN DENGAN PASSWORD YANG SALAH
+# Harusnya mengembalikan status 401 Unauthorized dan pesan "Password salah".
+POST {{baseUrl}}/login
+Content-Type: application/x-www-form-urlencoded
+
+email=budi.s@example.com&password=passwordSALAH
+
+###
+# @name loginFailEmail
+# 4. TEST LOGIN DENGAN EMAIL YANG TIDAK TERDAFTAR
+# Harusnya mengembalikan status 404 Not Found dan pesan "Email tidak ditemukan".
+POST {{baseUrl}}/login
+Content-Type: application/x-www-form-urlencoded
+
+email=tidak.ada@example.com&password=password123
+
+###
+# @name loginFailValidation
+# 5. TEST LOGIN TANPA MENGIRIM PASSWORD
+# Harusnya mengembalikan error validasi dari Codeigniter.
+POST {{baseUrl}}/login
+Content-Type: application/x-www-form-urlencoded
+
+email=budi.s@example.com

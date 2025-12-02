@@ -1,0 +1,88 @@
+# CodeIgniter Environment
+.env
+.env.local
+.env.*.local
+
+# Composer
+/vendor/
+composer.lock
+
+# IDE & Editor
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# PHP Storm
+.phpstorm.meta.php
+.php_cs.cache
+.php-cs-fixer.cache
+
+# Local development
+.editorconfig
+.gitattributes
+
+# Writable directories
+/writable/cache/*
+/writable/debugbar/*
+/writable/logs/*
+/writable/session/*
+/writable/uploads/*
+!writable/cache/.htaccess
+!writable/debugbar/.htaccess
+!writable/logs/.htaccess
+!writable/session/.htaccess
+!writable/uploads/.htaccess
+
+# Test coverage & reports
+/tests/coverage/
+.coverage
+*.lcov
+coverage.xml
+
+# Node modules (if using npm/yarn)
+node_modules/
+package-lock.json
+yarn.lock
+
+# Build & temporary files
+*.log
+dist/
+build/
+
+# OS files
+.AppleDouble
+.LSOverride
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+
+# PhpStorm
+.phpstorm.meta.php
+
+# Debug
+.debug
+
+# Database files (if using SQLite locally)
+*.sqlite
+*.sqlite3
+*.db
+
+# Backup files
+*.bak
+*.tmp
+
+# IDE specific
+nbproject/
+.netbeans/
+.vscode/settings.json
+
+# System files
+*.exe
+*.dll
